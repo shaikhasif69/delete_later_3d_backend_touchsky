@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - 3D Designer</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/all.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primaryColor: #414d3f;
+            --primaryColorAccent: #5e685c;
+            --primaryColorDarker: #313a2f;
+            --secondaryColor: #e5ac02;
+            --secondaryColorAccent: #e9b828;
+            --lightColor: #bbb5a9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primaryColorDarker) 0%, var(--primaryColor) 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--secondaryColor) 0%, var(--secondaryColorAccent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 48px;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(229, 172, 2, 0.3);
+        }
+
+        .profile-name {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--primaryColorDarker);
+            margin-bottom: 10px;
+        }
+
+        .profile-username {
+            font-size: 1.2em;
+            color: var(--primaryColor);
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .profile-info {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .info-section {
+            margin-bottom: 30px;
+        }
+
+        .info-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-section h3 {
+            color: var(--primaryColorDarker);
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondaryColor);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--primaryColor);
+            min-width: 150px;
+        }
+
+        .info-value {
+            color: var(--primaryColorDarker);
+            flex: 1;
+            text-align: right;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondaryColor) 0%, var(--secondaryColorAccent) 100%);
+            color: white;
+            margin-right: 15px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(229, 172, 2, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primaryColor);
+            border: 2px solid var(--primaryColor);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primaryColor);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(220, 53, 69, 0.3);
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--primaryColor);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn:hover {
+            background: var(--primaryColorAccent);
+            transform: scale(1.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primaryColor) 0%, var(--primaryColorAccent) 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: var(--primaryColor);
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin-left: 10px;
+            border: 2px solid var(--primaryColor);
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .profile-header, .profile-info {
+                padding: 25px;
+                border-radius: 15px;
+            }
+            
+            .profile-name {
+                font-size: 2em;
+            }
+            
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .info-value {
+                text-align: left;
+            }
+            
+            .actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-btn" onclick="window.location.href='/index.html'" title="Back to 3D Designer">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+
+        <div id="loadingContainer" class="loading">
+            Loading profile...
+        </div>
+
+        <div id="profileContainer" style="display: none;">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-name" id="profileName">-</div>
+                <div class="profile-username" id="profileUsername">@-</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="memberSince">-</div>
+                    <div class="stat-label">Member Since</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="lastLogin">-</div>
+                    <div class="stat-label">Last Login</div>
+                </div>
+            </div>
+
+            <div class="profile-info">
+                <div class="info-section">
+                    <h3>Personal Information</h3>
+                    <div class="info-row">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value" id="infoFullName">-</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Username</div>
+                        <div class="info-value" id="infoUsername">-</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Email</div>
+                        <div class="info-value" id="infoEmail">-</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Phone</div>
+                        <div class="info-value" id="infoPhone">Not provided</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Company</div>
+                        <div class="info-value" id="infoCompany">Not provided</div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Account Details</h3>
+                    <div class="info-row">
+                        <div class="info-label">Account Type</div>
+                        <div class="info-value" id="infoRole">User</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Auth Provider</div>
+                        <div class="info-value" id="infoAuthProvider">Local</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Member Since</div>
+                        <div class="info-value" id="infoMemberSince">-</div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Last Login</div>
+                        <div class="info-value" id="infoLastLogin">-</div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" onclick="window.location.href='/index.html'">
+                        <i class="fas fa-cube"></i> Back to 3D Designer
+                    </button>
+                    <button class="btn btn-secondary" onclick="alert('Edit profile feature coming soon!')">
+                        <i class="fas fa-edit"></i> Edit Profile
+                    </button>
+                    <button class="btn btn-danger" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            const token = localStorage.getItem('authToken');
+            
+            if (!token) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            loadProfile();
+        });
+
+        function loadProfile() {
+            const token = localStorage.getItem('authToken');
+            
+            $.ajax({
+                url: '/api/v1/auth/profile',
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                },
+                success: function(response) {
+                    if (response.success) {
+                        populateProfile(response.user);
+                        $('#loadingContainer').hide();
+                        $('#profileContainer').show();
+                    } else {
+                        window.location.href = 'login.html';
+                    }
+                },
+                error: function(xhr) {
+                    if (xhr.status === 401) {
+                        localStorage.removeItem('authToken');
+                        localStorage.removeItem('user');
+                        window.location.href = 'login.html';
+                    } else {
+                        alert('Failed to load profile. Please try again.');
+                        window.location.href = '/index.html';
+                    }
+                }
+            });
+        }
+
+        function populateProfile(user) {
+            const initials = user.fullName.split(' ').map(n => n[0]).join('').toUpperCase();
+            
+            if (user.avatar) {
+                $('#profileAvatar').html(`<img src="${user.avatar}" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">`);
+            } else {
+                $('#profileAvatar').text(initials);
+            }
+            
+            $('#profileName').text(user.fullName);
+            $('#profileUsername').text('@' + user.username);
+            
+            $('#infoFullName').text(user.fullName);
+            $('#infoUsername').text(user.username);
+            $('#infoEmail').text(user.email);
+            $('#infoPhone').text(user.phoneNumber || 'Not provided');
+            $('#infoCompany').text(user.companyName || 'Not provided');
+            $('#infoRole').text(user.role || 'User');
+            $('#infoAuthProvider').text(user.authProvider === 'local' ? 'Local Account' : 'Google Account');
+            
+            const createdDate = new Date(user.createdAt);
+            const lastLoginDate = new Date(user.lastLogin);
+            
+            const createdFormatted = createdDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            const lastLoginFormatted = lastLoginDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            });
+            
+            const memberSinceShort = createdDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short'
+            });
+            
+            const lastLoginShort = lastLoginDate.toLocaleDateString('en-US', {
+                month: 'short',
+                day: 'numeric'
+            });
+            
+            $('#infoMemberSince').text(createdFormatted);
+            $('#infoLastLogin').text(lastLoginFormatted);
+            $('#memberSince').text(memberSinceShort);
+            $('#lastLogin').text(lastLoginShort);
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                const token = localStorage.getItem('authToken');
+                
+                $.ajax({
+                    url: '/api/v1/auth/logout',
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    complete: function() {
+                        localStorage.removeItem('authToken');
+                        localStorage.removeItem('user');
+                        window.location.href = 'login.html';
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

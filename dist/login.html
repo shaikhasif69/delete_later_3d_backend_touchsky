@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - 3D Designer</title>
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="css/all.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primaryColor: #414d3f;
+            --primaryColorAccent: #5e685c;
+            --primaryColorDarker: #313a2f;
+            --secondaryColor: #e5ac02;
+            --secondaryColorAccent: #e9b828;
+            --lightColor: #bbb5a9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primaryColorDarker) 0%, var(--primaryColor) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+        }
+
+        .auth-header {
+            background: linear-gradient(135deg, var(--primaryColor) 0%, var(--primaryColorAccent) 100%);
+            color: white;
+            padding: 40px 30px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .auth-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.05"/><circle cx="20" cy="80" r="1" fill="white" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            pointer-events: none;
+        }
+
+        .auth-header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-form {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primaryColorDarker);
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e1e1e1;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondaryColor);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(229, 172, 2, 0.1);
+        }
+
+        .form-control.error {
+            border-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondaryColor) 0%, var(--secondaryColorAccent) 100%);
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(229, 172, 2, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primaryColor);
+            border: 2px solid var(--primaryColor);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primaryColor);
+            color: white;
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .loading {
+            display: none;
+            position: relative;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid white;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: var(--primaryColor);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .forgot-password a:hover {
+            color: var(--secondaryColor);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .auth-container {
+                border-radius: 15px;
+            }
+            
+            .auth-header {
+                padding: 30px 20px 20px;
+            }
+            
+            .auth-header h1 {
+                font-size: 2em;
+            }
+            
+            .auth-form {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>Welcome</h1>
+            <p>Sign in to your 3D Designer account</p>
+        </div>
+        
+        <div class="auth-form">
+            <div id="alertContainer"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="emailOrUsername">Email or Username</label>
+                    <input type="text" class="form-control" id="emailOrUsername" name="emailOrUsername" required autocomplete="username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" required autocomplete="current-password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="loginBtn">
+                    <span id="btnText">Sign In</span>
+                    <span id="btnLoading" class="loading"></span>
+                </button>
+                
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='register.html'">
+                    Don't have an account? Create One
+                </button>
+            </form>
+<!--             
+            <div class="forgot-password">
+                <a href="#" onclick="alert('Password reset feature coming soon!')">Forgot your password?</a>
+            </div> -->
+        </div>
+    </div>
+
+    <script src="js/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            if (localStorage.getItem('authToken')) {
+                window.location.href = '/index.html';
+                return;
+            }
+
+            $('#loginForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                const emailOrUsername = $('#emailOrUsername').val().trim();
+                const password = $('#password').val();
+                
+                $('.form-control').removeClass('error');
+                $('#alertContainer').empty();
+                
+                if (!emailOrUsername || !password) {
+                    showAlert('Email/Username and password are required', 'danger');
+                    return;
+                }
+                
+                setLoading(true);
+                
+                $.ajax({
+                    url: '/api/v1/auth/login',
+                    method: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        emailOrUsername,
+                        password
+                    }),
+                    success: function(response) {
+                        if (response.success) {
+                            localStorage.setItem('authToken', response.authorization.token);
+                            localStorage.setItem('user', JSON.stringify(response.user));
+                            
+                            showAlert('Login successful! Redirecting...', 'success');
+                            
+                            setTimeout(() => {
+                                window.location.href = '/index.html';
+                            }, 1000);
+                        } else {
+                            showAlert(response.message || 'Login failed', 'danger');
+                        }
+                    },
+                    error: function(xhr) {
+                        const response = xhr.responseJSON;
+                        showAlert(response?.message || 'Invalid credentials. Please try again.', 'danger');
+                        $('#emailOrUsername, #password').addClass('error');
+                    },
+                    complete: function() {
+                        setLoading(false);
+                    }
+                });
+            });
+            
+            function showAlert(message, type) {
+                const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+                const alertHtml = `<div class="alert ${alertClass}">${message}</div>`;
+                $('#alertContainer').html(alertHtml);
+                
+                $('html, body').animate({
+                    scrollTop: $('#alertContainer').offset().top - 100
+                }, 300);
+            }
+            
+            function setLoading(loading) {
+                if (loading) {
+                    $('#btnText').hide();
+                    $('#btnLoading').show();
+                    $('#loginBtn').prop('disabled', true);
+                } else {
+                    $('#btnText').show();
+                    $('#btnLoading').hide();
+                    $('#loginBtn').prop('disabled', false);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
